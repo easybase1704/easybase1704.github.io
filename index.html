@@ -168,50 +168,6 @@
   </div>
 </div>
 
-<!-- 实力背书数据条（可点击跳转对应实证页） -->
-<section class="trust-strip">
-  <div class="container">
-    <div class="trust-strip__grid">
-      <a href="/about/#intro" class="trust-card">
-        <span class="trust-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M4 20V8l6 4V8l6 4V4h4v16"/><path d="M16 14h2"/><path d="M16 17h2"/><path d="M8 15h2"/></svg>
-        </span>
-        <span class="trust-card__body">
-          <span class="trust-card__title">深圳自研智造</span>
-          <span class="trust-card__desc">光明区云智科园 · 研发生产一体</span>
-        </span>
-      </a>
-      <a href="/products/" class="trust-card">
-        <span class="trust-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-        </span>
-        <span class="trust-card__body">
-          <span class="trust-card__title">7 大产品线 · 72 款</span>
-          <span class="trust-card__desc">云终端、工控机、边缘与服务器</span>
-        </span>
-      </a>
-      <a href="/about/#honor" class="trust-card">
-        <span class="trust-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3.5 9.2-7 11-3.5-1.8-7-6-7-11V5l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-        </span>
-        <span class="trust-card__body">
-          <span class="trust-card__title">高新 · 专精特新</span>
-          <span class="trust-card__desc">ISO 9001 · 12 项专利与软著</span>
-        </span>
-      </a>
-      <a href="/support/" class="trust-card">
-        <span class="trust-card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="0.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
-        </span>
-        <span class="trust-card__body">
-          <span class="trust-card__title">X86 + 国产信创</span>
-          <span class="trust-card__desc">兆芯 / 飞腾 / 海光 / 龙芯定制</span>
-        </span>
-      </a>
-    </div>
-  </div>
-</section>
-
 <!-- Product Categories -->
 <section class="section section--alt">
   <div class="container">
@@ -482,112 +438,6 @@
 </section>
 
 <style>
-/* 实力背书数据条（默认橙色卡片，悬停切换透明毛玻璃） */
-.trust-strip {
-  position: relative;
-  padding: 24px 0 8px;
-  background:
-    radial-gradient(ellipse 36% 90% at 15% 50%, rgba(245, 108, 45, 0.14), transparent 72%),
-    radial-gradient(ellipse 34% 90% at 85% 50%, rgba(59, 130, 246, 0.10), transparent 72%),
-    radial-gradient(circle at 1px 1px, rgba(28, 31, 35, 0.055) 1px, transparent 0),
-    var(--color-bg-alt);
-  background-size: 100% 100%, 100% 100%, 18px 18px, 100% 100%;
-  border-bottom: none;
-}
-
-.trust-strip__grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-
-.trust-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 18px;
-  background: linear-gradient(135deg, #F56C2D 0%, #EA5E1F 100%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 10px;
-  text-decoration: none;
-  box-shadow: 0 6px 18px rgba(245, 108, 45, 0.22);
-  transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, transform 0.24s ease, backdrop-filter 0.28s ease;
-}
-
-.trust-card:hover,
-.trust-card:focus-visible {
-  background: rgba(255, 255, 255, 0.48);
-  -webkit-backdrop-filter: blur(14px) saturate(180%);
-  backdrop-filter: blur(14px) saturate(180%);
-  border-color: rgba(245, 108, 45, 0.55);
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  transform: translateY(-3px);
-}
-
-.trust-card:active {
-  transform: translateY(-1px) scale(0.99);
-}
-
-.trust-card__icon {
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.2);
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.28s ease, color 0.28s ease;
-}
-
-.trust-card:hover .trust-card__icon,
-.trust-card:focus-visible .trust-card__icon {
-  background: rgba(245, 108, 45, 0.12);
-  color: var(--color-primary);
-}
-
-.trust-card__icon svg {
-  width: 21px;
-  height: 21px;
-}
-
-.trust-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.trust-card__title {
-  font-size: 16px;
-  font-weight: var(--font-bold);
-  color: #FFFFFF;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
-  transition: color 0.28s ease;
-}
-
-.trust-card:hover .trust-card__title,
-.trust-card:focus-visible .trust-card__title {
-  color: #1C1F23;
-}
-
-.trust-card__desc {
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1.45;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: color 0.28s ease;
-}
-
-.trust-card:hover .trust-card__desc,
-.trust-card:focus-visible .trust-card__desc {
-  color: #4B5563;
-}
-
 .category-card {
   display: flex;
   flex-direction: column;
@@ -721,15 +571,6 @@
   padding: var(--space-md) var(--space-sm);
 }
 
-@media (max-width: 1024px) {
-  .trust-strip__grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 640px) {
-  .trust-strip { padding: 16px 0 4px; }
-  .trust-strip__grid { grid-template-columns: 1fr; gap: 10px; }
-  .trust-card { padding: 14px 16px; }
-}
 </style>
 
   </main>

@@ -134,14 +134,8 @@
 
 
 
-<div class="page-hero">
-  <img src="/images/banner-product-hero.webp" alt="产品中心" class="page-hero__bg" loading="eager">
-  <div class="page-hero__overlay">
-    <div class="container">
-      <h1 class="page-hero__title">Products</h1>
-      <p class="page-hero__subtitle">7 Product Lines · 72 Models · Full-Spectrum Computing</p>
-    </div>
-  </div>
+<div class="page-hero page-hero--products-tech">
+  <img src="/images/banner-product-hero-tech.webp" alt="产品中心" class="page-hero__tech-img" loading="eager">
 </div>
 
 <section class="section product-list-section">
@@ -3832,7 +3826,41 @@
   flex: 1;
 }
 
+/* 产品中心深色科技感头图（纯图居中，左右羽化融进深色底，不裁切主机与显示器） */
+.page-hero--products-tech {
+  position: relative;
+  height: 248px;
+  max-height: 248px;
+  background: radial-gradient(ellipse 60% 100% at 50% 50%, #111926 0%, #0B111A 100%);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.page-hero__tech-img {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.product-list-section {
+  padding-top: 20px;
+}
+
+.product-toolbar {
+  background: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  padding: 14px 18px;
+}
+
 @media (max-width: 1024px) {
+  .page-hero--products-tech { height: 200px; max-height: 200px; }
   .product-layout { flex-direction: column; }
   .product-sidebar {
     width: 100%;
@@ -3842,6 +3870,10 @@
   }
   .sidebar-cat__subs { display: none; }
   .sidebar-cat.open .sidebar-cat__subs { display: flex; }
+}
+
+@media (max-width: 640px) {
+  .page-hero--products-tech { height: 150px; max-height: 150px; }
 }
 </style>
 

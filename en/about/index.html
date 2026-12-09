@@ -16,14 +16,14 @@
   <meta property="og:image" content="https://www.easy-base.com.cn/images/banner-home-1.webp">
   <meta name="twitter:card" content="summary_large_image">
   <title>About Us - 原基科技 - 工控机 · 云终端 · 边缘计算设备制造商</title>
-  <link rel="stylesheet" href="/css/global-v4.css?v=20260618">
+  <link rel="stylesheet" href="/css/global-v4.css?v=20261209">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <div class="lang-bar">
   <div class="container lang-bar__inner">
     
-    <span class="lang-bar__phone">📞 总线：0755-88658839</span>
+    <a href="tel:0755-88658839" class="lang-bar__phone">📞 销售专线：0755-88658839</a>
     <div class="lang-bar__switcher">
       
         
@@ -122,6 +122,8 @@
         <a href="/en/about/" class="nav__link active">About</a>
       </li>
     </ul>
+
+    <a href="/en/about/#contact" class="nav__cta" id="headerCta">Get Quote</a>
 
   </nav>
 </header>
@@ -246,6 +248,7 @@
         </p>
         <p style="margin-top:var(--space-md)">Other company names, product names, brands and logos mentioned on this website are trademarks or registered trademarks of their respective owners. Unauthorized use of the above trademarks is prohibited without written permission.</p>
         <p style="margin-top:var(--space-md)">All content on this website (including but not limited to text, images, audio, video, charts, logos, layouts) is protected by copyright laws. Reproduction or use without written permission is prohibited.</p>
+        </div>
       </div>
     </div>
 
@@ -269,23 +272,26 @@
     <!-- 联系我们 -->
     <div class="about-section" id="contact" style="scroll-margin-top:calc(var(--nav-height) + var(--space-lg))">
       <h3>Contact Us</h3>
+      <div id="inquiryModelBanner" class="inquiry-model-banner" style="display:none">
+        <span>正在咨询产品型号：<strong id="inquiryModelName"></strong> — 请直接致电以下销售专线或发送邮件说明需求</span>
+      </div>
       <div class="contact-box">
         <div class="contact-box__info">
           <p style="font-size:var(--text-lg);font-weight:var(--font-semibold);margin-bottom:var(--space-md)">原基科技</p>
           <p>📍 深圳市光明区光明街道东周社区双明大道南侧云智科技园3栋C座（B2）1704</p>
           
-          <p style="padding-left:var(--space-lg)">📞 总线：<strong>0755-88658839</strong></p>
+          <p style="padding-left:var(--space-lg)">📞 总线：<a href="tel:0755-88658839"><strong>0755-88658839</strong></a></p>
           
           <p style="padding-left:var(--space-lg)">
-            Sales Dept 1：<strong>18565743789</strong> 王先生
+            Sales Dept 1：<a href="tel:18565743789"><strong>18565743789</strong></a> 王先生
           </p>
           
           <p style="padding-left:var(--space-lg)">
-            Sales Dept 2：<strong>13923747717</strong> 杜先生
+            Sales Dept 2：<a href="tel:13923747717"><strong>13923747717</strong></a> 杜先生
           </p>
           
           <p style="padding-left:var(--space-lg)">
-            Sales Dept 3：<strong>13242092998</strong> 赵先生
+            Sales Dept 3：<a href="tel:13242092998"><strong>13242092998</strong></a> 赵先生
           </p>
           
           <p style="margin-top:var(--space-md)">📧 Business (Mr. Zhao)：<a href="mailto:Cheng.zhao@easy-base.com.cn">Cheng.zhao@easy-base.com.cn</a></p>
@@ -382,6 +388,20 @@
   padding: var(--space-2xl);
   border: 1px solid var(--color-border-light);
   border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.inquiry-model-banner {
+  margin-top: var(--space-md);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-tag-bg);
+  border: 1px solid var(--color-primary);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+.inquiry-model-banner strong {
+  color: var(--color-primary);
 }
 
 .contact-box__info {
@@ -461,14 +481,26 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-  var qr = new QRCode(document.getElementById('qrcode'), {
-    text: 'https://www.easy-base.com.cn/about/#contact',
-    width: 180,
-    height: 180,
-    colorDark: '#1a1a1a',
-    colorLight: '#ffffff',
-    correctLevel: QRCode.CorrectLevel.M
-  });
+  var params = new URLSearchParams(window.location.search);
+  var model = params.get('model');
+  if (model) {
+    var banner = document.getElementById('inquiryModelBanner');
+    var nameEl = document.getElementById('inquiryModelName');
+    if (banner && nameEl) {
+      nameEl.textContent = model;
+      banner.style.display = 'block';
+    }
+  }
+  if (typeof QRCode !== 'undefined') {
+    new QRCode(document.getElementById('qrcode'), {
+      text: 'https://www.easy-base.com.cn/about/#contact',
+      width: 180,
+      height: 180,
+      colorDark: '#1a1a1a',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  }
 });
 </script>
 
@@ -502,21 +534,21 @@ document.addEventListener('DOMContentLoaded', function() {
         <h4 class="footer__heading">Solutions</h4>
         <ul class="footer__links">
           
-          <li><a href="/en/cases/#case-1">Smart Education</a></li>
+          <li><a href="/en/cases/smart-education/">Smart Education</a></li>
           
-          <li><a href="/en/cases/#case-2">Smart Office</a></li>
+          <li><a href="/en/cases/smart-office/">Smart Office</a></li>
           
-          <li><a href="/en/cases/#case-3">Smart Park</a></li>
+          <li><a href="/en/cases/smart-park/">Smart Park</a></li>
           
-          <li><a href="/en/cases/#case-4">Smart Retail</a></li>
+          <li><a href="/en/cases/smart-retail/">Smart Retail</a></li>
           
-          <li><a href="/en/cases/#case-6">Smart Transportation</a></li>
+          <li><a href="/en/cases/smart-transportation/">Smart Transportation</a></li>
           
-          <li><a href="/en/cases/#case-7">Smart Healthcare</a></li>
+          <li><a href="/en/cases/smart-healthcare/">Smart Healthcare</a></li>
           
-          <li><a href="/en/cases/#case-8">Smart Manufacturing</a></li>
+          <li><a href="/en/cases/smart-manufacturing/">Smart Manufacturing</a></li>
           
-          <li><a href="/en/cases/#case-9">Machine Vision</a></li>
+          <li><a href="/en/cases/machine-vision/">Machine Vision</a></li>
           
         </ul>
       </div>
@@ -543,8 +575,8 @@ document.addEventListener('DOMContentLoaded', function() {
         <h4 class="footer__heading">原基科技</h4>
         <div class="footer__contact">
           
-          <p>📞 总线：0755-88658839</p>
-          <p>📧 Cheng.zhao@easy-base.com.cn</p>
+          <p>📞 总线：<a href="tel:0755-88658839">0755-88658839</a></p>
+          <p>📧 <a href="mailto:Cheng.zhao@easy-base.com.cn">Cheng.zhao@easy-base.com.cn</a></p>
           <p>🕐 Mon - Fri 09:00 ~ 18:00</p>
           <p>📍 深圳市光明区光明街道东周社区双明大道南侧云智科技园3栋C座（B2）1704</p>
         </div>

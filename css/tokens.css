@@ -1,24 +1,25 @@
-/* ─── 原基科技 ─── Apple 极简风 CSS 变量 ─── */
+/* ─── 原基科技 ─── 方案 B：白灰底 + 品牌橙点缀 CSS 变量 ─── */
 /* 后期换风格 = 改这个文件即可 */
 
 :root {
-  /* 颜色体系 — 暖橙商务 */
-  --color-bg: #FFFAF5;
-  --color-bg-alt: #FFF3E8;
-  --color-bg-dark: #2D2A26;
-  --color-text: #2D2A26;
-  --color-text-secondary: #8C8279;
-  --color-text-tertiary: #A69B94;
-  --color-text-on-dark: #FFFAF5;
+  /* 颜色体系 — 白灰精密 + 原基橙点缀 */
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #F6F7F8;
+  --color-bg-subtle: #F8F9FA;
+  --color-bg-dark: #1C1F23;
+  --color-text: #1F2329;
+  --color-text-secondary: #59606B;
+  --color-text-tertiary: #7B838E;
+  --color-text-on-dark: #FFFFFF;
   --color-primary: #F56C2D;
-  --color-primary-hover: #E85D1A;
-  --color-accent: #FF9F43;
-  --color-border: #E8D5C4;
-  --color-border-light: #F0E3D6;
+  --color-primary-hover: #DC571A;
+  --color-accent: #FF8A4C;
+  --color-border: #CFD4DC;
+  --color-border-light: #E5E6EB;
   --color-success: #34C759;
   --color-warning: #FF9500;
   --color-error: #FF3B30;
-  --color-tag-bg: #FFF3E8;
+  --color-tag-bg: #FFF1EA;
   --color-tag-text: #F56C2D;
 
   /* 字体体系 */
@@ -34,9 +35,9 @@
   --text-xl: 1.25rem;    /* 20px */
   --text-2xl: 1.5rem;    /* 24px */
   --text-3xl: 2rem;      /* 32px */
-  --text-4xl: 2.5rem;    /* 40px */
-  --text-5xl: 3rem;      /* 48px */
-  --text-6xl: 3.5rem;    /* 56px */
+  --text-4xl: 2.25rem;   /* 36px */
+  --text-5xl: 2.75rem;   /* 44px */
+  --text-6xl: 3.25rem;   /* 52px */
 
   /* 粗细 */
   --font-normal: 400;
@@ -51,35 +52,35 @@
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 32px;
-  --space-2xl: 48px;
-  --space-3xl: 64px;
-  --space-4xl: 80px;
-  --space-5xl: 120px;
+  --space-2xl: 44px;
+  --space-3xl: 56px;
+  --space-4xl: 64px;
+  --space-5xl: 72px;
 
   /* 圆角 */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
   --radius-full: 9999px;
 
   /* 阴影 */
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
-  --shadow-lg: 0 8px 30px rgba(0,0,0,0.10);
-  --shadow-xl: 0 20px 60px rgba(0,0,0,0.12);
+  --shadow-sm: 0 1px 2px rgba(28,31,35,0.05);
+  --shadow-md: 0 4px 12px rgba(28,31,35,0.07);
+  --shadow-lg: 0 8px 24px rgba(28,31,35,0.10);
+  --shadow-xl: 0 16px 40px rgba(28,31,35,0.12);
 
   /* 过渡 */
   --transition-fast: 0.15s ease;
-  --transition-base: 0.3s ease;
-  --transition-slow: 0.5s ease;
+  --transition-base: 0.25s ease;
+  --transition-slow: 0.4s ease;
 
-  /* 容器 */
+  /* 容器（严格保留原版 1320px 宽度） */
   --container-max: 1320px;
-  --container-narrow: 800px;
+  --container-narrow: 840px;
 
   /* 导航高度 */
-  --nav-height: 96px;
+  --nav-height: 68px;
 }
 
 /* 暗色模式（可选，后续启用） */

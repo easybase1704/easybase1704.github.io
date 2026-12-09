@@ -16,14 +16,14 @@
   <meta property="og:image" content="https://www.easy-base.com.cn/images/banner-home-1.webp">
   <meta name="twitter:card" content="summary_large_image">
   <title>Products - 原基科技 - 工控机 · 云终端 · 边缘计算设备制造商</title>
-  <link rel="stylesheet" href="/css/global-v4.css?v=20260618">
+  <link rel="stylesheet" href="/css/global-v4.css?v=20261209">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <div class="lang-bar">
   <div class="container lang-bar__inner">
     
-    <span class="lang-bar__phone">📞 总线：0755-88658839</span>
+    <a href="tel:0755-88658839" class="lang-bar__phone">📞 销售专线：0755-88658839</a>
     <div class="lang-bar__switcher">
       
         
@@ -123,6 +123,8 @@
       </li>
     </ul>
 
+    <a href="/en/about/#contact" class="nav__cta" id="headerCta">Get Quote</a>
+
   </nav>
 </header>
 
@@ -137,21 +139,50 @@
   <div class="page-hero__overlay">
     <div class="container">
       <h1 class="page-hero__title">Products</h1>
-      <p class="page-hero__subtitle">7 Product Lines · 70+ Models · Full-Spectrum Computing</p>
+      <p class="page-hero__subtitle">7 Product Lines · 72 Models · Full-Spectrum Computing</p>
     </div>
   </div>
 </div>
 
-<section class="section">
-
+<section class="section product-list-section">
   <div class="container">
+    <!-- 顶部实时搜索与快捷筛选栏 -->
+    <div class="product-toolbar">
+      <div class="product-search">
+        <input type="search" id="productSearchInput" class="product-search__input"
+               placeholder="Search model, CPU or specs (e.g. BV220, Zhaoxin)..."
+               autocomplete="off">
+        <span class="product-search__count" id="productMatchCount">共 72 款</span>
+      </div>
+      <div class="product-filters" id="productFilters">
+        <button type="button" class="filter-chip active" data-filter="all">All</button>
+        <button type="button" class="filter-chip" data-filter="domestic">Domestic Platform</button>
+        <button type="button" class="filter-chip" data-filter="x86">X86 Platform</button>
+        
+        <button type="button" class="filter-chip" data-filter="cat-1">Cloud Terminal</button>
+        
+        <button type="button" class="filter-chip" data-filter="cat-27">Desktop Computer</button>
+        
+        <button type="button" class="filter-chip" data-filter="cat-21">All-in-One</button>
+        
+        <button type="button" class="filter-chip" data-filter="cat-11">Edge Computing</button>
+        
+        <button type="button" class="filter-chip" data-filter="cat-12">Server</button>
+        
+        <button type="button" class="filter-chip" data-filter="cat-13">Industrial Control</button>
+        
+        <button type="button" class="filter-chip" data-filter="cat-10">Mini PC</button>
+        
+      </div>
+    </div>
+
     <div class="product-layout">
       <!-- Sidebar -->
       <aside class="product-sidebar">
         <h4 class="sidebar-title">All Products</h4>
         
         <div class="sidebar-cat">
-          <button class="sidebar-cat__title" onclick="toggleSub(this)">
+          <button type="button" class="sidebar-cat__title" onclick="toggleSub(this)">
             Cloud Terminal
             <span class="sidebar-cat__count">2</span>
           </button>
@@ -173,7 +204,7 @@
         </div>
         
         <div class="sidebar-cat">
-          <button class="sidebar-cat__title" onclick="toggleSub(this)">
+          <button type="button" class="sidebar-cat__title" onclick="toggleSub(this)">
             Desktop Computer
             <span class="sidebar-cat__count">2</span>
           </button>
@@ -195,7 +226,7 @@
         </div>
         
         <div class="sidebar-cat">
-          <button class="sidebar-cat__title" onclick="toggleSub(this)">
+          <button type="button" class="sidebar-cat__title" onclick="toggleSub(this)">
             All-in-One
             <span class="sidebar-cat__count">2</span>
           </button>
@@ -217,7 +248,7 @@
         </div>
         
         <div class="sidebar-cat">
-          <button class="sidebar-cat__title" onclick="toggleSub(this)">
+          <button type="button" class="sidebar-cat__title" onclick="toggleSub(this)">
             Edge Computing
             <span class="sidebar-cat__count">2</span>
           </button>
@@ -239,7 +270,7 @@
         </div>
         
         <div class="sidebar-cat">
-          <button class="sidebar-cat__title" onclick="toggleSub(this)">
+          <button type="button" class="sidebar-cat__title" onclick="toggleSub(this)">
             Server
             <span class="sidebar-cat__count">1</span>
           </button>
@@ -255,7 +286,7 @@
         </div>
         
         <div class="sidebar-cat">
-          <button class="sidebar-cat__title" onclick="toggleSub(this)">
+          <button type="button" class="sidebar-cat__title" onclick="toggleSub(this)">
             Industrial Control
             <span class="sidebar-cat__count">2</span>
           </button>
@@ -277,7 +308,7 @@
         </div>
         
         <div class="sidebar-cat">
-          <button class="sidebar-cat__title" onclick="toggleSub(this)">
+          <button type="button" class="sidebar-cat__title" onclick="toggleSub(this)">
             Mini PC
             <span class="sidebar-cat__count">2</span>
           </button>
@@ -301,16 +332,26 @@
       </aside>
 
       <!-- Main content -->
-      <div class="product-main">
+      <div class="product-main" id="productMain">
+        <div id="productEmptyState" class="product-empty" style="display:none">
+          <p>No matching products found.</p>
+          <button type="button" class="btn btn--outline" onclick="resetProductFilter()">Reset Filter</button>
+        </div>
+
         
-        <div id="cat-1" class="product-cat-section">
+        <div id="cat-1" class="product-cat-section" data-cat-id="cat-1">
         
-        <div class="product-group" id="sub-9">
-          <h3 class="product-group__title">Cloud Terminal — X86 Platform <span class="tag">18 models</span></h3>
+        <div class="product-group" id="sub-9" data-sub-name="X86平台">
+          <h2 class="product-group__title">Cloud Terminal — X86 Platform <span class="tag">18 models</span></h2>
           <div class="grid grid--3">
             
             
-            <a href="/en/products/bv10-12-16/" class="card product-card" id="BV10/12/16">
+            <a href="/en/products/bv10-12-16/"
+               class="card product-card"
+               id="BV10/12/16"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="bv10/12/16 1l云终端 可选支持 intel® 6th/7th/8th/9th/ 10th/11th/12th/13th/14th cpu 最大支持4*usb3.0，4*usb2.0；最大支持2个网口；可选dp/hdmi+hdmi/vga任意双显 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/bv10-12-16-01.webp"
                      alt="BV10/12/16"
@@ -325,7 +366,12 @@
             
             
             
-            <a href="/en/products/b25/" class="card product-card" id="B25">
+            <a href="/en/products/b25/"
+               class="card product-card"
+               id="B25"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="b25 书本型高性能商务机 使用intel jasperlake平台 最大支持4*usb3.0，5*usb2.0,1*type-c；最大支持2个网口；可选dp+hdmi + vga 显示 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/b25-01.webp"
                      alt="B25"
@@ -350,7 +396,12 @@
             
             
             
-            <a href="/en/products/e30/" class="card product-card" id="E30">
+            <a href="/en/products/e30/"
+               class="card product-card"
+               id="E30"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="e30 支持 intel®  apollo lake平台系列处理器； 支持 intel® apollo lake平台系列处理器 提供hdmi 显示接口，支持4k显示; 最大支持10个usb接口（2 x usb 3.0+8 x usb 2.0） 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/e30-01.webp"
                      alt="E30"
@@ -365,7 +416,12 @@
             
             
             
-            <a href="/en/products/bv212-216/" class="card product-card" id="BV212/216">
+            <a href="/en/products/bv212-216/"
+               class="card product-card"
+               id="BV212/216"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="bv212/216 2l intel平台迷你主机 intel® 10th/11th/12th/13th/14th cpu 1x 千兆rj45；2 x usb3.0，2 x usb2.0后置；2 x usb3.0，2 x usb2.0前置；音频接口 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/bv212-216-01.webp"
                      alt="BV212/216"
@@ -380,7 +436,12 @@
             
             
             
-            <a href="/en/products/bv10l-12l-16l/" class="card product-card" id="BV10L/12L/16L">
+            <a href="/en/products/bv10l-12l-16l/"
+               class="card product-card"
+               id="BV10L/12L/16L"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="bv10l/12l/16l 性价比1l云终端 可选支持 intel® 6th/7th/8th/9th/ 10th/11th/12th/13th/14th cpu 最大支持4*usb3.0，4*usb2.0；支持1个网口；支持hdmi+vga双显 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/bv10l-12l-16l-01.webp"
                      alt="BV10L/12L/16L"
@@ -431,7 +492,12 @@
             
             
             
-            <a href="/en/products/b114j/" class="card product-card" id="B114J">
+            <a href="/en/products/b114j/"
+               class="card product-card"
+               id="B114J"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="b114j intel平台小尺寸商务机 支持intel 平台赛扬j1900/j1800 处理器 1x gbe rj45；后io：4 x usb3.0；前io：3x usb2.0,1 x usb3.0；音频接口 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/b114j-01.webp"
                      alt="B114J"
@@ -446,7 +512,12 @@
             
             
             
-            <a href="/en/products/b227u/" class="card product-card" id="B227U">
+            <a href="/en/products/b227u/"
+               class="card product-card"
+               id="B227U"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="b227u amd平台小尺寸商务机 amd r5-7430u 6核 / amd r7-7730u 8核 1x gbe rj45；后io：2 x usb3.0+2 x usb2.0；前io：2 x usb3.0+2 x usb2.0；音频接口 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/b227u-01.webp"
                      alt="B227U"
@@ -461,7 +532,12 @@
             
             
             
-            <a href="/en/products/b127u/" class="card product-card" id="B127U">
+            <a href="/en/products/b127u/"
+               class="card product-card"
+               id="B127U"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="b127u amd平台小尺寸商务机 amd r5-7430u 6核 / amd r7-7730u 8核 1x gbe rj45；后io：2 x usb3.0+2 x usb2.0；前io：4 x usb2.0；音频接口 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/b127u-01.webp"
                      alt="B127U"
@@ -478,7 +554,12 @@
             
             
             
-            <a href="/en/products/e77/" class="card product-card" id="E77">
+            <a href="/en/products/e77/"
+               class="card product-card"
+               id="E77"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="e77 intel平台迷你主机 i5-1240p 前：2 * usb3.0，type c，音频口；后：2*usb3.0，2*usb 2.0，hdmi，dp，2*rj45 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/e77-01.webp"
                      alt="E77"
@@ -493,7 +574,12 @@
             
             
             
-            <a href="/en/products/b31/" class="card product-card" id="B31">
+            <a href="/en/products/b31/"
+               class="card product-card"
+               id="B31"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="b31 高性能迷你pc intel® core™ ultra processors 2*rj45 2.5g千兆网口；2 x usb3.2，2*usb2.0，2*雷电4；音频接口 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/b31-01.webp"
                      alt="B31"
@@ -508,7 +594,12 @@
             
             
             
-            <a href="/en/products/bn41c/" class="card product-card" id="BN41C">
+            <a href="/en/products/bn41c/"
+               class="card product-card"
+               id="BN41C"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="bn41c intel平台小尺寸nas 支持 intel alder lake n 系列处理器 2x 2.5gbe rj45；1 x usb3.0；1xtype-c 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/bn41c-01.webp"
                      alt="BN41C"
@@ -539,7 +630,12 @@
             
             
             
-            <a href="/en/products/b20/" class="card product-card" id="B20">
+            <a href="/en/products/b20/"
+               class="card product-card"
+               id="B20"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="b20 书本型超薄主机 英特尔skylake-u/kabylake-u处理器 最大支持3*usb3.0，3*usb2.0；最大支持2个千兆以太网；vga+hdmi双显 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/b20-01.webp"
                      alt="B20"
@@ -554,7 +650,12 @@
             
             
             
-            <a href="/en/products/v20/" class="card product-card" id="V20">
+            <a href="/en/products/v20/"
+               class="card product-card"
+               id="V20"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="v20 采用 intel®  bay-trail平台处理器 ； 采用 intel® bay-trail平台处理器 最大支持2个千兆以太网；6组usb接口（5*usb2.0+1*usb3.0)；hdmi+vga双显 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/v20-01.webp"
                      alt="V20"
@@ -569,7 +670,12 @@
             
             
             
-            <a href="/en/products/v12/" class="card product-card" id="V12">
+            <a href="/en/products/v12/"
+               class="card product-card"
+               id="V12"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="v12 采用 intel ® bay-trail平台处理器； 采用 intel® bay-trail平台处理器 vga+hdmi双数字接口；6组usb接口（5*usb2.0+1*usb3.0) 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/v12-01.webp"
                      alt="V12"
@@ -584,7 +690,12 @@
             
             
             
-            <a href="/en/products/b50/" class="card product-card" id="B50">
+            <a href="/en/products/b50/"
+               class="card product-card"
+               id="B50"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="b50 支持 intel® 6th/7th/8th/9th cpu ； 支持 intel® 6th/7th/8th/9th cpu 最大支持2个千兆以太网；最大支持4*usb3.0，4*usb2.0 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/b50-01.webp"
                      alt="B50"
@@ -599,7 +710,12 @@
             
             
             
-            <a href="/en/products/b16/" class="card product-card" id="B16">
+            <a href="/en/products/b16/"
+               class="card product-card"
+               id="B16"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="b16 支持 intel®  skylake-h /kabylake -h系列处理器 ； 支持 intel® skylake-h/kabylake-h系列处理器 dp+hdmi+vga 3个显示接口；4个com串口，1个lpt并口 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/b16-01.webp"
                      alt="B16"
@@ -614,7 +730,12 @@
             
             
             
-            <a href="/en/products/e20/" class="card product-card" id="E20">
+            <a href="/en/products/e20/"
+               class="card product-card"
+               id="E20"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="e20 支持 intel ® 6/7代移动版u系列处理器； 支持 intel® 6/7代移动版u系列处理器 最大支持6个usb接口；6个com串口（4xrs232+2xrs485） 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/e20-01.webp"
                      alt="E20"
@@ -631,7 +752,12 @@
             
             
             
-            <a href="/en/products/eb16/" class="card product-card" id="EB16">
+            <a href="/en/products/eb16/"
+               class="card product-card"
+               id="EB16"
+               data-cat="cat-1"
+               data-platform="x86"
+               data-search="eb16 eb16产品是一款高性能、风扇散热结构的边缘计算准系统，机箱使用钣金材质； 支持intel 12th/13th cpu 最大支持4*usb3.0，4*usb2.0；最大支持2个网口；可选dp/hdmi+hdmi/vga任意双显 云终端 x86平台">
               <div class="card__image">
                 <img src="/images/products/eb16-01.webp"
                      alt="EB16"
@@ -690,8 +816,8 @@
           </div>
         </div>
         
-        <div class="product-group" id="sub-8">
-          <h3 class="product-group__title">Cloud Terminal — Domestic Platform <span class="tag">9 models</span></h3>
+        <div class="product-group" id="sub-8" data-sub-name="国产平台">
+          <h2 class="product-group__title">Cloud Terminal — Domestic Platform <span class="tag">9 models</span></h2>
           <div class="grid grid--3">
             
             
@@ -717,7 +843,12 @@
             
             
             
-            <a href="/en/products/bv220/" class="card product-card" id="BV220">
+            <a href="/en/products/bv220/"
+               class="card product-card"
+               id="BV220"
+               data-cat="cat-1"
+               data-platform="domestic"
+               data-search="bv220 兆芯平台商务办公机 使用国产兆芯平台cpu 1个千兆以太网；2 x usb3.0，2 x usb2.0前置；2 x usb3.0，2 x usb2.0后置 云终端 国产平台">
               <div class="card__image">
                 <img src="/images/products/bv220-01.webp"
                      alt="BV220"
@@ -732,7 +863,12 @@
             
             
             
-            <a href="/en/products/b143q/" class="card product-card" id="B143Q">
+            <a href="/en/products/b143q/"
+               class="card product-card"
+               id="B143Q"
+               data-cat="cat-1"
+               data-platform="domestic"
+               data-search="b143q 飞腾e2000q云终端 支持 飞腾e2000q标准版 2x gbe rj45；后io：2 x usb2.0；前io：4 x usb3.0, 1xusb-c；音频接口 云终端 国产平台">
               <div class="card__image">
                 <img src="/images/products/b143q-01.webp"
                      alt="B143Q"
@@ -747,7 +883,12 @@
             
             
             
-            <a href="/en/products/bv103/" class="card product-card" id="BV103">
+            <a href="/en/products/bv103/"
+               class="card product-card"
+               id="BV103"
+               data-cat="cat-1"
+               data-platform="domestic"
+               data-search="bv103 国产飞腾平台迷你主机 飞腾 d2000 8 核 2.3ghz 1x 千兆 rj45；6 x usb2.0，2 x usb3.0；音频接口 云终端 国产平台">
               <div class="card__image">
                 <img src="/images/products/bv103-01.webp"
                      alt="BV103"
@@ -786,7 +927,12 @@
             
             
             
-            <a href="/en/products/bv105/" class="card product-card" id="BV105">
+            <a href="/en/products/bv105/"
+               class="card product-card"
+               id="BV105"
+               data-cat="cat-1"
+               data-platform="domestic"
+               data-search="bv105 国产飞腾平台迷你主机 飞腾 d3000m 8 核 2.9ghz 1x 千兆 rj45；6 x usb2.0，2 x usb3.0；音频接口 云终端 国产平台">
               <div class="card__image">
                 <img src="/images/products/bv105-01.webp"
                      alt="BV105"
@@ -801,7 +947,12 @@
             
             
             
-            <a href="/en/products/bv205/" class="card product-card" id="BV205">
+            <a href="/en/products/bv205/"
+               class="card product-card"
+               id="BV205"
+               data-cat="cat-1"
+               data-platform="domestic"
+               data-search="bv205 国产兆芯平台迷你主机 kx-7000 3.7ghz 2 x usb3.0，2 x usb2.0前置；2 x usb3.0，2 x usb2.0后置；音频接口 云终端 国产平台">
               <div class="card__image">
                 <img src="/images/products/bv205-01.webp"
                      alt="BV205"
@@ -822,7 +973,12 @@
             
             
             
-            <a href="/en/products/bv200/" class="card product-card" id="BV200">
+            <a href="/en/products/bv200/"
+               class="card product-card"
+               id="BV200"
+               data-cat="cat-1"
+               data-platform="domestic"
+               data-search="bv200 国产海光平台迷你主机 海光hg3350 8 核16线程 3.0ghz 默认1x 千兆 rj45，可选2个；4 x usb3.0，4 x usb2.0；音频接口 云终端 国产平台">
               <div class="card__image">
                 <img src="/images/products/bv200-01.webp"
                      alt="BV200"
@@ -845,7 +1001,12 @@
             
             
             
-            <a href="/en/products/bv104/" class="card product-card" id="BV104">
+            <a href="/en/products/bv104/"
+               class="card product-card"
+               id="BV104"
+               data-cat="cat-1"
+               data-platform="domestic"
+               data-search="bv104 兆芯平台商务办公机 使用国产兆芯平台cpu 1x gbe rj45；后io：2 x usb3.0+2 x usb2.0；前io：4 x usb2.0；音频接口 云终端 国产平台">
               <div class="card__image">
                 <img src="/images/products/bv104-01.webp"
                      alt="BV104"
@@ -926,7 +1087,12 @@
             
             
             
-            <a href="/en/products/bv110/" class="card product-card" id="BV110">
+            <a href="/en/products/bv110/"
+               class="card product-card"
+               id="BV110"
+               data-cat="cat-1"
+               data-platform="domestic"
+               data-search="bv110 飞腾e2000q云终端 基于飞腾腾珑e2000q 最多可选2个千兆以太网；最大支持4个usb3.0+4个usb2.0 云终端 国产平台">
               <div class="card__image">
                 <img src="/images/products/bv110-01.webp"
                      alt="BV110"
@@ -941,7 +1107,12 @@
             
             
             
-            <a href="/en/products/bv210/" class="card product-card" id="BV210">
+            <a href="/en/products/bv210/"
+               class="card product-card"
+               id="BV210"
+               data-cat="cat-1"
+               data-platform="domestic"
+               data-search="bv210 飞腾d2000商务办公机 使用飞腾d2000 cpu 1x 千兆rj45；4 x usb3.0后置；2 x usb3.0，2 x usb2.0前置 云终端 国产平台">
               <div class="card__image">
                 <img src="/images/products/bv210-01.webp"
                      alt="BV210"
@@ -960,10 +1131,10 @@
         
         </div>
         
-        <div id="cat-27" class="product-cat-section">
+        <div id="cat-27" class="product-cat-section" data-cat-id="cat-27">
         
-        <div class="product-group" id="sub-28">
-          <h3 class="product-group__title">Desktop Computer — X86 Platform <span class="tag">3 models</span></h3>
+        <div class="product-group" id="sub-28" data-sub-name="X86平台">
+          <h2 class="product-group__title">Desktop Computer — X86 Platform <span class="tag">3 models</span></h2>
           <div class="grid grid--3">
             
             
@@ -975,7 +1146,12 @@
             
             
             
-            <a href="/en/products/ba1ag/" class="card product-card" id="BA1AG">
+            <a href="/en/products/ba1ag/"
+               class="card product-card"
+               id="BA1AG"
+               data-cat="cat-27"
+               data-platform="x86"
+               data-search="ba1ag 21升高性能商务办公机 英特尔10th /11th /12th /13thcpu 可选 1x gbe rj45；后io：2 x usb3.0+4x usb2.0；前io：2 x usb3.0+2x usb2.0；音频接口 台式计算机 x86平台">
               <div class="card__image">
                 <img src="/images/products/ba1ag-01.webp"
                      alt="BA1AG"
@@ -990,7 +1166,12 @@
             
             
             
-            <a href="/en/products/bv2002/" class="card product-card" id="BV2002">
+            <a href="/en/products/bv2002/"
+               class="card product-card"
+               id="BV2002"
+               data-cat="cat-27"
+               data-platform="x86"
+               data-search="bv2002 20升高性能商务办公机 英特尔10th /11th /12th /13thcpu 可选 后io：2 x usb3.0+4x usb2.0；前io：1 x usb3.0+2x usb2.0；音频接口 台式计算机 x86平台">
               <div class="card__image">
                 <img src="/images/products/bv2002-01.webp"
                      alt="BV2002"
@@ -1005,7 +1186,12 @@
             
             
             
-            <a href="/en/products/ba1ug/" class="card product-card" id="BA1UG">
+            <a href="/en/products/ba1ug/"
+               class="card product-card"
+               id="BA1UG"
+               data-cat="cat-27"
+               data-platform="x86"
+               data-search="ba1ug 28升高性能工作站 英特尔 cpu altra 7 265kf 1x 25g rj45；后io：2 x usb3.0+6x usb2.0+1xusb-c；前io：2 x usb3.0+2x usb2.0；音频接口 台式计算机 x86平台">
               <div class="card__image">
                 <img src="/images/products/ba1ug-01.webp"
                      alt="BA1UG"
@@ -1152,8 +1338,8 @@
           </div>
         </div>
         
-        <div class="product-group" id="sub-29">
-          <h3 class="product-group__title">Desktop Computer — Domestic Platform <span class="tag">3 models</span></h3>
+        <div class="product-group" id="sub-29" data-sub-name="国产平台">
+          <h2 class="product-group__title">Desktop Computer — Domestic Platform <span class="tag">3 models</span></h2>
           <div class="grid grid--3">
             
             
@@ -1185,7 +1371,12 @@
             
             
             
-            <a href="/en/products/bv810/" class="card product-card" id="BV810">
+            <a href="/en/products/bv810/"
+               class="card product-card"
+               id="BV810"
+               data-cat="cat-27"
+               data-platform="domestic"
+               data-search="bv810 兆芯平台办公机 使用国产兆芯平台cpu 1x 千兆rj45；2 x usb3.0，1 x usb2.0前置；2 x usb3.0，4 x usb2.0后置 台式计算机 国产平台">
               <div class="card__image">
                 <img src="/images/products/bv810-01.webp"
                      alt="BV810"
@@ -1220,7 +1411,12 @@
             
             
             
-            <a href="/en/products/bv820/" class="card product-card" id="BV820">
+            <a href="/en/products/bv820/"
+               class="card product-card"
+               id="BV820"
+               data-cat="cat-27"
+               data-platform="domestic"
+               data-search="bv820 国产飞腾平台台式主机 飞腾d2000，8核，主频2.3ghz 1x 千兆rj45；丰富usb；音频接口；1xpcie x16扩展显卡，1xpcie x1接口 台式计算机 国产平台">
               <div class="card__image">
                 <img src="/images/products/bv820-01.webp"
                      alt="BV820"
@@ -1259,7 +1455,12 @@
             
             
             
-            <a href="/en/products/bv850/" class="card product-card" id="BV850">
+            <a href="/en/products/bv850/"
+               class="card product-card"
+               id="BV850"
+               data-cat="cat-27"
+               data-platform="domestic"
+               data-search="bv850 国产海光平台办公机 使用国产海光平台cpu 1个千兆以太网；2 x usb3.0，1 x usb2.0前置；7 x usb3.0后置 台式计算机 国产平台">
               <div class="card__image">
                 <img src="/images/products/bv850-01.webp"
                      alt="BV850"
@@ -1344,10 +1545,10 @@
         
         </div>
         
-        <div id="cat-21" class="product-cat-section">
+        <div id="cat-21" class="product-cat-section" data-cat-id="cat-21">
         
-        <div class="product-group" id="sub-30">
-          <h3 class="product-group__title">All-in-One — X86 Platform <span class="tag">5 models</span></h3>
+        <div class="product-group" id="sub-30" data-sub-name="X86平台">
+          <h2 class="product-group__title">All-in-One — X86 Platform <span class="tag">5 models</span></h2>
           <div class="grid grid--3">
             
             
@@ -1391,7 +1592,12 @@
             
             
             
-            <a href="/en/products/p238w6-12-16/" class="card product-card" id="P238W6-12/16">
+            <a href="/en/products/p238w6-12-16/"
+               class="card product-card"
+               id="P238W6-12/16"
+               data-cat="cat-21"
+               data-platform="x86"
+               data-search="p238w6-12/16 23.8寸intel平台商务一体机 intel® 10th/11th/12th/13th/14th cpu 1x 千兆rj45；4*usb3.0，2*usb2.0；音频接口；2*2w腔体喇叭 一体机 x86平台">
               <div class="card__image">
                 <img src="/images/products/p238w6-12-16-01.webp"
                      alt="P238W6-12/16"
@@ -1406,7 +1612,12 @@
             
             
             
-            <a href="/en/products/p23809-12-16/" class="card product-card" id="P23809-12/16">
+            <a href="/en/products/p23809-12-16/"
+               class="card product-card"
+               id="P23809-12/16"
+               data-cat="cat-21"
+               data-platform="x86"
+               data-search="p23809-12/16 23.8寸intel平台商务一体机 intel® 10th/11th/12th/13th/14th cpu 1x 千兆rj45；4*usb3.0，2*usb2.0；音频接口；2*2w腔体喇叭 一体机 x86平台">
               <div class="card__image">
                 <img src="/images/products/p23809-12-16-01.webp"
                      alt="P23809-12/16"
@@ -1421,7 +1632,12 @@
             
             
             
-            <a href="/en/products/p23853-12-16/" class="card product-card" id="P23853-12/16">
+            <a href="/en/products/p23853-12-16/"
+               class="card product-card"
+               id="P23853-12/16"
+               data-cat="cat-21"
+               data-platform="x86"
+               data-search="p23853-12/16 23.8寸intel平台商务一体机 intel® 10th/11th/12th/13th/14th cpu 1x 千兆rj45；4*usb3.0，2*usb2.0；音频接口；2*2w腔体喇叭 一体机 x86平台">
               <div class="card__image">
                 <img src="/images/products/p23853-12-16-01.webp"
                      alt="P23853-12/16"
@@ -1436,7 +1652,12 @@
             
             
             
-            <a href="/en/products/p23829-12-16/" class="card product-card" id="P23829-12/16">
+            <a href="/en/products/p23829-12-16/"
+               class="card product-card"
+               id="P23829-12/16"
+               data-cat="cat-21"
+               data-platform="x86"
+               data-search="p23829-12/16 23.8寸可升降旋转式intel平台商务一体机 intel® 10th/11th/12th/13th/14th cpu 1x 千兆rj45；4*usb3.0，2*usb2.0；音频接口；2*2w腔体喇叭 一体机 x86平台">
               <div class="card__image">
                 <img src="/images/products/p23829-12-16-01.webp"
                      alt="P23829-12/16"
@@ -1451,7 +1672,12 @@
             
             
             
-            <a href="/en/products/p23824-12-16/" class="card product-card" id="P23824-12/16">
+            <a href="/en/products/p23824-12-16/"
+               class="card product-card"
+               id="P23824-12/16"
+               data-cat="cat-21"
+               data-platform="x86"
+               data-search="p23824-12/16 23.8寸intel平台商务一体机 intel® 10th/11th/12th/13th/14th cpu 1x 千兆rj45；4*usb3.0，2*usb2.0；音频接口；2*2w腔体喇叭 一体机 x86平台">
               <div class="card__image">
                 <img src="/images/products/p23824-12-16-01.webp"
                      alt="P23824-12/16"
@@ -1562,8 +1788,8 @@
           </div>
         </div>
         
-        <div class="product-group" id="sub-31">
-          <h3 class="product-group__title">All-in-One — Domestic Platform <span class="tag">6 models</span></h3>
+        <div class="product-group" id="sub-31" data-sub-name="国产平台">
+          <h2 class="product-group__title">All-in-One — Domestic Platform <span class="tag">6 models</span></h2>
           <div class="grid grid--3">
             
             
@@ -1597,7 +1823,12 @@
             
             
             
-            <a href="/en/products/p238w6-6780-6540/" class="card product-card" id="P238W6-6780/6540">
+            <a href="/en/products/p238w6-6780-6540/"
+               class="card product-card"
+               id="P238W6-6780/6540"
+               data-cat="cat-21"
+               data-platform="domestic"
+               data-search="p238w6-6780/6540 23.8寸国产商务一体机 6780a(8核2.7ghz)/6540m(4核2.1ghz) 1x 千兆rj45；2*usb3.0，4*usb2.0；音频接口；2*2w腔体喇叭 一体机 国产平台">
               <div class="card__image">
                 <img src="/images/products/p238w6-6780-6540-01.webp"
                      alt="P238W6-6780/6540"
@@ -1612,7 +1843,12 @@
             
             
             
-            <a href="/en/products/p23809-6780-6540/" class="card product-card" id="P23809-6780/6540">
+            <a href="/en/products/p23809-6780-6540/"
+               class="card product-card"
+               id="P23809-6780/6540"
+               data-cat="cat-21"
+               data-platform="domestic"
+               data-search="p23809-6780/6540 23.8寸国产商务一体机 6780a(8核2.7ghz)/6540m(4核2.1ghz) 1x 千兆rj45；2*usb3.0，4*usb2.0；音频接口；2*2w腔体喇叭 一体机 国产平台">
               <div class="card__image">
                 <img src="/images/products/p23809-6780-6540-01.webp"
                      alt="P23809-6780/6540"
@@ -1627,7 +1863,12 @@
             
             
             
-            <a href="/en/products/p23853-6780-6540/" class="card product-card" id="P23853-6780/6540">
+            <a href="/en/products/p23853-6780-6540/"
+               class="card product-card"
+               id="P23853-6780/6540"
+               data-cat="cat-21"
+               data-platform="domestic"
+               data-search="p23853-6780/6540 23.8寸国产商务一体机 6780a(8核2.7ghz)/6540m(4核2.1ghz) 1x 千兆rj45；2*usb3.0，4*usb2.0；音频接口；2*2w腔体喇叭 一体机 国产平台">
               <div class="card__image">
                 <img src="/images/products/p23853-6780-6540-01.webp"
                      alt="P23853-6780/6540"
@@ -1642,7 +1883,12 @@
             
             
             
-            <a href="/en/products/p23829-6780-6540/" class="card product-card" id="P23829-6780/6540">
+            <a href="/en/products/p23829-6780-6540/"
+               class="card product-card"
+               id="P23829-6780/6540"
+               data-cat="cat-21"
+               data-platform="domestic"
+               data-search="p23829-6780/6540 23.8寸可升降旋转式国产商务一体机 6780a(8核2.7ghz)/6540m(4核2.1ghz) 1x 千兆rj45；2*usb3.0，4*usb2.0；音频接口；2*2w腔体喇叭 一体机 国产平台">
               <div class="card__image">
                 <img src="/images/products/p23829-6780-6540-01.webp"
                      alt="P23829-6780/6540"
@@ -1657,7 +1903,12 @@
             
             
             
-            <a href="/en/products/p23824-6780-6540/" class="card product-card" id="P23824-6780/6540">
+            <a href="/en/products/p23824-6780-6540/"
+               class="card product-card"
+               id="P23824-6780/6540"
+               data-cat="cat-21"
+               data-platform="domestic"
+               data-search="p23824-6780/6540 23.8寸国产商务一体机 6780a(8核2.7ghz)/6540m(4核2.1ghz) 1x 千兆rj45；2*usb3.0，4*usb2.0；音频接口；2*2w腔体喇叭 一体机 国产平台">
               <div class="card__image">
                 <img src="/images/products/p23824-6780-6540-01.webp"
                      alt="P23824-6780/6540"
@@ -1702,7 +1953,12 @@
             
             
             
-            <a href="/en/products/bp731/" class="card product-card" id="BP731">
+            <a href="/en/products/bp731/"
+               class="card product-card"
+               id="BP731"
+               data-cat="cat-21"
+               data-platform="domestic"
+               data-search="bp731 27寸商务一体机 国产兆芯x86平台kx-u6780a 1x 千兆rj45；2*usb3.0，4*usb2.0；音频接口；4ω3w腔体喇叭 一体机 国产平台">
               <div class="card__image">
                 <img src="/images/products/bp731-01.webp"
                      alt="BP731"
@@ -1793,10 +2049,10 @@
         
         </div>
         
-        <div id="cat-11" class="product-cat-section">
+        <div id="cat-11" class="product-cat-section" data-cat-id="cat-11">
         
-        <div class="product-group" id="sub-16">
-          <h3 class="product-group__title">Edge Computing — CPU Computing <span class="tag">4 models</span></h3>
+        <div class="product-group" id="sub-16" data-sub-name="CPU算力">
+          <h2 class="product-group__title">Edge Computing — CPU Computing <span class="tag">4 models</span></h2>
           <div class="grid grid--3">
             
             
@@ -1806,7 +2062,12 @@
             
             
             
-            <a href="/en/products/e60/" class="card product-card" id="E60">
+            <a href="/en/products/e60/"
+               class="card product-card"
+               id="E60"
+               data-cat="cat-11"
+               data-platform="other"
+               data-search="e60 e60系列产品是一款高性能、风扇散热结构的工控准系统，机箱使用全铝合金材质； 集成 10 代 intel®celeron 5205u 2* usb2.0 接口，2* usb3.0 接口；2* rj45 千兆网络接口；2* rs232 db9 串行接口；1* mini-pcie 插槽, 支持 4g 模块 边缘计算 cpu算力">
               <div class="card__image">
                 <img src="/images/products/e60-01.webp"
                      alt="E60"
@@ -1911,7 +2172,12 @@
             
             
             
-            <a href="/en/products/e85/" class="card product-card" id="E85">
+            <a href="/en/products/e85/"
+               class="card product-card"
+               id="E85"
+               data-cat="cat-11"
+               data-platform="other"
+               data-search="e85 e85产品是一款高性能、嵌入式风扇散热结构的边缘计算准系统，机箱使用全铝合金材质； 基于intel 12th alderlake-u 支持2个2.5g网卡；2个usb3.0 边缘计算 cpu算力">
               <div class="card__image">
                 <img src="/images/products/e85-01.webp"
                      alt="E85"
@@ -1962,7 +2228,12 @@
             
             
             
-            <a href="/en/products/bv65/" class="card product-card" id="BV65">
+            <a href="/en/products/bv65/"
+               class="card product-card"
+               id="BV65"
+               data-cat="cat-11"
+               data-platform="other"
+               data-search="bv65 移动平台边缘计算盒子 intel®alder-lake u/p/h处理器 1* 千兆网卡；4x usb3.0；4 x usb2.0 边缘计算 cpu算力">
               <div class="card__image">
                 <img src="/images/products/bv65-01.webp"
                      alt="BV65"
@@ -1977,7 +2248,12 @@
             
             
             
-            <a href="/en/products/bv1l-n/" class="card product-card" id="BV1L-N">
+            <a href="/en/products/bv1l-n/"
+               class="card product-card"
+               id="BV1L-N"
+               data-cat="cat-11"
+               data-platform="other"
+               data-search="bv1l-n 低功耗边缘计算盒子 支持 intel®alder lake-n 系列处理器 1 *千兆网卡；2 x usb3.0；6xusb2.0 边缘计算 cpu算力">
               <div class="card__image">
                 <img src="/images/products/bv1l-n-01.webp"
                      alt="BV1L-N"
@@ -1998,8 +2274,8 @@
           </div>
         </div>
         
-        <div class="product-group" id="sub-17">
-          <h3 class="product-group__title">Edge Computing — GPU Computing <span class="tag">2 models</span></h3>
+        <div class="product-group" id="sub-17" data-sub-name="GPU算力">
+          <h2 class="product-group__title">Edge Computing — GPU Computing <span class="tag">2 models</span></h2>
           <div class="grid grid--3">
             
             
@@ -2007,7 +2283,12 @@
             
             
             
-            <a href="/en/products/b18/" class="card product-card" id="B18">
+            <a href="/en/products/b18/"
+               class="card product-card"
+               id="B18"
+               data-cat="cat-11"
+               data-platform="other"
+               data-search="b18 高性能独显终端 支持 intel® 10th/11th cpu 最大支持4*usb3.0，6*usb2.0；最大支持2个网口；提供dp+hdmi + hdmi 显示接口 边缘计算 gpu算力">
               <div class="card__image">
                 <img src="/images/products/b18-01.webp"
                      alt="B18"
@@ -2150,7 +2431,12 @@
             
             
             
-            <a href="/en/products/gs-t211/" class="card product-card" id="GS-T211">
+            <a href="/en/products/gs-t211/"
+               class="card product-card"
+               id="GS-T211"
+               data-cat="cat-11"
+               data-platform="other"
+               data-search="gs-t211 单gpu卡ai box 支持 intel® 12th/13th/14th cpu 3 x usb3.0；3 x usb2.0；1 x 千兆网口 边缘计算 gpu算力">
               <div class="card__image">
                 <img src="/images/products/gs-t211-01.webp"
                      alt="GS-T211"
@@ -2177,10 +2463,10 @@
         
         </div>
         
-        <div id="cat-12" class="product-cat-section">
+        <div id="cat-12" class="product-cat-section" data-cat-id="cat-12">
         
-        <div class="product-group" id="sub-18">
-          <h3 class="product-group__title">Server — GPU Server <span class="tag">11 models</span></h3>
+        <div class="product-group" id="sub-18" data-sub-name="GPU服务器">
+          <h2 class="product-group__title">Server — GPU Server <span class="tag">11 models</span></h2>
           <div class="grid grid--3">
             
             
@@ -2258,7 +2544,12 @@
             
             
             
-            <a href="/en/products/gs-ai1cg/" class="card product-card" id="GS-AI1CG">
+            <a href="/en/products/gs-ai1cg/"
+               class="card product-card"
+               id="GS-AI1CG"
+               data-cat="cat-12"
+               data-platform="other"
+               data-search="gs-ai1cg 单gpu卡aibox i7-12700 1x gbe rj45；后io：4 x usb3.0+2x usb2.0 1xusb-c；音频接口 服务器 gpu服务器">
               <div class="card__image">
                 <img src="/images/products/gs-ai1cg-01.webp"
                      alt="GS-AI1CG"
@@ -2275,7 +2566,12 @@
             
             
             
-            <a href="/en/products/gs-t1009/" class="card product-card" id="GS-T1009">
+            <a href="/en/products/gs-t1009/"
+               class="card product-card"
+               id="GS-T1009"
+               data-cat="cat-12"
+               data-platform="other"
+               data-search="gs-t1009 塔式双gpu服务器 支持 intel® 12th/13th/14th cpu 10 x usb3.0；2 x 2.5g网口 服务器 gpu服务器">
               <div class="card__image">
                 <img src="/images/products/gs-t1009-01.webp"
                      alt="GS-T1009"
@@ -2290,7 +2586,12 @@
             
             
             
-            <a href="/en/products/gs-r266/" class="card product-card" id="GS-R266">
+            <a href="/en/products/gs-r266/"
+               class="card product-card"
+               id="GS-R266"
+               data-cat="cat-12"
+               data-platform="other"
+               data-search="gs-r266 国产飞腾服务器 飞腾d3000cpu 1x rtl8111h千兆网卡；4 x usb3.0+4 x usb2.0；三层音频接口 服务器 gpu服务器">
               <div class="card__image">
                 <img src="/images/products/gs-r266-01.webp"
                      alt="GS-R266"
@@ -2305,7 +2606,12 @@
             
             
             
-            <a href="/en/products/gs-2451c/" class="card product-card" id="GS-2451C">
+            <a href="/en/products/gs-2451c/"
+               class="card product-card"
+               id="GS-2451C"
+               data-cat="cat-12"
+               data-platform="other"
+               data-search="gs-2451c intel平台服务器 支持第12代至第14代 intel® 酷睿™ 处理器 2个网口；默认10个usb3.0+2个usb2.0；支持串口和pcie扩展 服务器 gpu服务器">
               <div class="card__image">
                 <img src="/images/products/gs-2451c-01.webp"
                      alt="GS-2451C"
@@ -2320,7 +2626,12 @@
             
             
             
-            <a href="/en/products/gs-r21c/" class="card product-card" id="GS-R21C">
+            <a href="/en/products/gs-r21c/"
+               class="card product-card"
+               id="GS-R21C"
+               data-cat="cat-12"
+               data-platform="other"
+               data-search="gs-r21c intel 平台服务器 支持第12代至第14代 intel® 酷睿™ 处理器 4x rtl8111h千兆网卡+1xipmi；6x usb3.0+1 x usb2.0；音频接口 服务器 gpu服务器">
               <div class="card__image">
                 <img src="/images/products/gs-r21c-01.webp"
                      alt="GS-R21C"
@@ -2371,7 +2682,12 @@
             
             
             
-            <a href="/en/products/gs-r212/" class="card product-card" id="GS-R212">
+            <a href="/en/products/gs-r212/"
+               class="card product-card"
+               id="GS-R212"
+               data-cat="cat-12"
+               data-platform="other"
+               data-search="gs-r212 基于alderlake-s的双gpu服务器 支持 intel® 12th/13th/14th cpu 2*千兆以太网；10*usb3.0 服务器 gpu服务器">
               <div class="card__image">
                 <img src="/images/products/gs-r212-01.webp"
                      alt="GS-R212"
@@ -2386,7 +2702,12 @@
             
             
             
-            <a href="/en/products/gs-r214/" class="card product-card" id="GS-R214">
+            <a href="/en/products/gs-r214/"
+               class="card product-card"
+               id="GS-R214"
+               data-cat="cat-12"
+               data-platform="other"
+               data-search="gs-r214 至强三代双路gpu服务器 支持 intel® 至强第三代(lga4189) 4*2.5g网口；4*usb3.0 服务器 gpu服务器">
               <div class="card__image">
                 <img src="/images/products/gs-r214-01.webp"
                      alt="GS-R214"
@@ -2401,7 +2722,12 @@
             
             
             
-            <a href="/en/products/gs-r414a/" class="card product-card" id="GS-R414A">
+            <a href="/en/products/gs-r414a/"
+               class="card product-card"
+               id="GS-R414A"
+               data-cat="cat-12"
+               data-platform="other"
+               data-search="gs-r414a 4u单路四gpu ai服务器 支持单颗 amd epyc 7003/7002 系列处理器 2*10gb网口；1* rj45 ipmi；5 x usb3.0 服务器 gpu服务器">
               <div class="card__image">
                 <img src="/images/products/gs-r414a-01.webp"
                      alt="GS-R414A"
@@ -2416,7 +2742,12 @@
             
             
             
-            <a href="/en/products/gs-r424i/" class="card product-card" id="GS-R424I">
+            <a href="/en/products/gs-r424i/"
+               class="card product-card"
+               id="GS-R424I"
+               data-cat="cat-12"
+               data-platform="other"
+               data-search="gs-r424i 4u双路四gpu ai服务器 支持 双路intel® 至强3th处理器 2*intel x550 10gb网口；1* rj45 ipmi；3 x usb3.0；2*usb2.0 服务器 gpu服务器">
               <div class="card__image">
                 <img src="/images/products/gs-r424i-01.webp"
                      alt="GS-R424I"
@@ -2431,7 +2762,12 @@
             
             
             
-            <a href="/en/products/gs-r428i/" class="card product-card" id="GS-R428I">
+            <a href="/en/products/gs-r428i/"
+               class="card product-card"
+               id="GS-R428I"
+               data-cat="cat-12"
+               data-platform="other"
+               data-search="gs-r428i 4u双路8gpu ai服务器 支持 双路intel® 至强4th/5th处理器 1* rj45 ipmi；3 x usb3.0 服务器 gpu服务器">
               <div class="card__image">
                 <img src="/images/products/gs-r428i-01.webp"
                      alt="GS-R428I"
@@ -2446,7 +2782,12 @@
             
             
             
-            <a href="/en/products/gs-r428a/" class="card product-card" id="GS-R428A">
+            <a href="/en/products/gs-r428a/"
+               class="card product-card"
+               id="GS-R428A"
+               data-cat="cat-12"
+               data-platform="other"
+               data-search="gs-r428a 4u双路8gpu ai服务器 支持 2 颗 amd epyc7002/7003 系列处理器 1x rj45 ipmi；3 x usb3.0 服务器 gpu服务器">
               <div class="card__image">
                 <img src="/images/products/gs-r428a-01.webp"
                      alt="GS-R428A"
@@ -2475,10 +2816,10 @@
         
         </div>
         
-        <div id="cat-13" class="product-cat-section">
+        <div id="cat-13" class="product-cat-section" data-cat-id="cat-13">
         
-        <div class="product-group" id="sub-19">
-          <h3 class="product-group__title">Industrial Control — IPC <span class="tag">6 models</span></h3>
+        <div class="product-group" id="sub-19" data-sub-name="工控机">
+          <h2 class="product-group__title">Industrial Control — IPC <span class="tag">6 models</span></h2>
           <div class="grid grid--3">
             
             
@@ -2592,7 +2933,12 @@
             
             
             
-            <a href="/en/products/epc-610-c2-h1/" class="card product-card" id="EPC-610-C2/H1">
+            <a href="/en/products/epc-610-c2-h1/"
+               class="card product-card"
+               id="EPC-610-C2/H1"
+               data-cat="cat-13"
+               data-platform="other"
+               data-search="epc-610-c2/h1 标准4u机架式工控机 支持intel 6789代和志强e3系列cpu 默认4个usb3.0+4个usb2.0；默认1个串口支持rs232/422/485 工业控制 工控机">
               <div class="card__image">
                 <img src="/images/products/epc-610-c2-h1-01.webp"
                      alt="EPC-610-C2/H1"
@@ -2607,7 +2953,12 @@
             
             
             
-            <a href="/en/products/epc-610-w5-h5/" class="card product-card" id="EPC-610-W5/H5">
+            <a href="/en/products/epc-610-w5-h5/"
+               class="card product-card"
+               id="EPC-610-W5/H5"
+               data-cat="cat-13"
+               data-platform="other"
+               data-search="epc-610-w5/h5 标准4u机架式工控机 支持intel 10&amp;11代全系列cpu 默认4个usb3.0+4个usb2.0；默认1个串口支持rs232/422/485 工业控制 工控机">
               <div class="card__image">
                 <img src="/images/products/epc-610-w5-h5-01.webp"
                      alt="EPC-610-W5/H5"
@@ -2622,7 +2973,12 @@
             
             
             
-            <a href="/en/products/epc-610-w6-h6/" class="card product-card" id="EPC-610-W6/H6">
+            <a href="/en/products/epc-610-w6-h6/"
+               class="card product-card"
+               id="EPC-610-W6/H6"
+               data-cat="cat-13"
+               data-platform="other"
+               data-search="epc-610-w6/h6 标准4u工控机 支持intel 12&amp;13代系列cpu 默认4个usb3.0+4个usb2.0；默认1个串口支持rs232/422/485 工业控制 工控机">
               <div class="card__image">
                 <img src="/images/products/epc-610-w6-h6-01.webp"
                      alt="EPC-610-W6/H6"
@@ -2637,7 +2993,12 @@
             
             
             
-            <a href="/en/products/epc-810-c2-h1/" class="card product-card" id="EPC-810-C2/H1">
+            <a href="/en/products/epc-810-c2-h1/"
+               class="card product-card"
+               id="EPC-810-C2/H1"
+               data-cat="cat-13"
+               data-platform="other"
+               data-search="epc-810-c2/h1 标准4u机架式工控机 支持intel 6789代和志强e3系列cpu 默认4个usb3.0+4个usb2.0；默认1个串口支持rs232/422/485 工业控制 工控机">
               <div class="card__image">
                 <img src="/images/products/epc-810-c2-h1-01.webp"
                      alt="EPC-810-C2/H1"
@@ -2652,7 +3013,12 @@
             
             
             
-            <a href="/en/products/epc-810-w5-h5/" class="card product-card" id="EPC-810-W5/H5">
+            <a href="/en/products/epc-810-w5-h5/"
+               class="card product-card"
+               id="EPC-810-W5/H5"
+               data-cat="cat-13"
+               data-platform="other"
+               data-search="epc-810-w5/h5 标准4u机架式工控机 支持intel 10&amp;11代全系列cpu 默认4个usb3.0+4个usb2.0；默认1个串口支持rs232/422/485 工业控制 工控机">
               <div class="card__image">
                 <img src="/images/products/epc-810-w5-h5-01.webp"
                      alt="EPC-810-W5/H5"
@@ -2667,7 +3033,12 @@
             
             
             
-            <a href="/en/products/epc-810-w6-h6/" class="card product-card" id="EPC-810-W6/H6">
+            <a href="/en/products/epc-810-w6-h6/"
+               class="card product-card"
+               id="EPC-810-W6/H6"
+               data-cat="cat-13"
+               data-platform="other"
+               data-search="epc-810-w6/h6 标准4u工控机 支持intel 12&amp;13代系列cpu 默认4个usb3.0+4个usb2.0；默认1个串口支持rs232/422/485 工业控制 工控机">
               <div class="card__image">
                 <img src="/images/products/epc-810-w6-h6-01.webp"
                      alt="EPC-810-W6/H6"
@@ -2706,8 +3077,8 @@
           </div>
         </div>
         
-        <div class="product-group" id="sub-20">
-          <h3 class="product-group__title">Industrial Control — Industrial Board <span class="tag">1 models</span></h3>
+        <div class="product-group" id="sub-20" data-sub-name="工控板">
+          <h2 class="product-group__title">Industrial Control — Industrial Board <span class="tag">1 models</span></h2>
           <div class="grid grid--3">
             
             
@@ -2731,7 +3102,12 @@
             
             
             
-            <a href="/en/products/e60-cb40/" class="card product-card" id="E60-CB40">
+            <a href="/en/products/e60-cb40/"
+               class="card product-card"
+               id="E60-CB40"
+               data-cat="cat-13"
+               data-platform="other"
+               data-search="e60-cb40 支持 intel® 6th/7th/8th/9th cpu ； 支持 intel® 6th/7th/8th/9th cpu 最大支持2个千兆以太网；最大支持4*usb3.0，4*usb2.0 工业控制 工控板">
               <div class="card__image">
                 <img src="/images/products/e60-cb40-01.webp"
                      alt="E60-CB40"
@@ -2872,10 +3248,10 @@
         
         </div>
         
-        <div id="cat-10" class="product-cat-section">
+        <div id="cat-10" class="product-cat-section" data-cat-id="cat-10">
         
-        <div class="product-group" id="sub-15">
-          <h3 class="product-group__title">Mini PC — Core <span class="tag">1 models</span></h3>
+        <div class="product-group" id="sub-15" data-sub-name="酷睿">
+          <h2 class="product-group__title">Mini PC — Core <span class="tag">1 models</span></h2>
           <div class="grid grid--3">
             
             
@@ -2983,7 +3359,12 @@
             
             
             
-            <a href="/en/products/eb-m03/" class="card product-card" id="EB-M03">
+            <a href="/en/products/eb-m03/"
+               class="card product-card"
+               id="EB-M03"
+               data-cat="cat-10"
+               data-platform="x86"
+               data-search="eb-m03 高性能迷你主机 intel alderlake-h 最大支持3*usb3.2，1*usb2.0；1个2.5g以太网；双hdmi显示 迷你主机 酷睿">
               <div class="card__image">
                 <img src="/images/products/eb-m03-01.webp"
                      alt="EB-M03"
@@ -3038,8 +3419,8 @@
           </div>
         </div>
         
-        <div class="product-group" id="sub-14">
-          <h3 class="product-group__title">Mini PC — Low Power <span class="tag">3 models</span></h3>
+        <div class="product-group" id="sub-14" data-sub-name="低功耗">
+          <h2 class="product-group__title">Mini PC — Low Power <span class="tag">3 models</span></h2>
           <div class="grid grid--3">
             
             
@@ -3145,7 +3526,12 @@
             
             
             
-            <a href="/en/products/eb-m01/" class="card product-card" id="EB-M01">
+            <a href="/en/products/eb-m01/"
+               class="card product-card"
+               id="EB-M01"
+               data-cat="cat-10"
+               data-platform="x86"
+               data-search="eb-m01 超小巴掌电脑 采用 intel® alderlake-n处理器 支持1个千兆以太网；3组usb3.2 接口；双hdmi显示 迷你主机 低功耗">
               <div class="card__image">
                 <img src="/images/products/eb-m01-01.webp"
                      alt="EB-M01"
@@ -3162,7 +3548,12 @@
             
             
             
-            <a href="/en/products/eb-m03c/" class="card product-card" id="EB-M03C">
+            <a href="/en/products/eb-m03c/"
+               class="card product-card"
+               id="EB-M03C"
+               data-cat="cat-10"
+               data-platform="x86"
+               data-search="eb-m03c 低功耗迷你电脑 采用 intel® alderlake-n处理器 支持1个2.5g以太网；3组usb3.2 +1*usb2.0接口；双hdmi显示 迷你主机 低功耗">
               <div class="card__image">
                 <img src="/images/products/eb-m03c-01.webp"
                      alt="EB-M03C"
@@ -3177,7 +3568,12 @@
             
             
             
-            <a href="/en/products/eb-m05/" class="card product-card" id="EB-M05">
+            <a href="/en/products/eb-m05/"
+               class="card product-card"
+               id="EB-M05"
+               data-cat="cat-10"
+               data-platform="x86"
+               data-search="eb-m05 条形电脑棒 intel alderlake-n100 1个千兆以太网；3个usb3.2；2个hdmi2.0 迷你主机 低功耗">
               <div class="card__image">
                 <img src="/images/products/eb-m05-01.webp"
                      alt="EB-M05"
@@ -3236,6 +3632,94 @@
 </section>
 
 <style>
+.product-list-section {
+  padding-top: 28px;
+}
+
+/* 顶部搜索与筛选栏 */
+.product-toolbar {
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-search__input {
+  flex: 1;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  font-size: 14px;
+  color: var(--color-text);
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+
+.product-search__input:focus {
+  border-color: var(--color-primary);
+}
+
+.product-search__count {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.product-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-chip {
+  padding: 5px 12px;
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-light);
+  background: #FFFFFF;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.filter-chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.filter-chip.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+  font-weight: var(--font-semibold);
+}
+
+.product-empty {
+  text-align: center;
+  padding: 48px 20px;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  margin-bottom: 24px;
+}
+
+.product-empty p {
+  color: var(--color-text-secondary);
+  margin-bottom: 16px;
+}
+
 .product-layout {
   display: flex;
   gap: var(--space-2xl);
@@ -3313,7 +3797,7 @@
 
 .product-main { flex: 1; min-width: 0; }
 
-.product-group { margin-bottom: var(--space-4xl); scroll-margin-top: calc(var(--nav-height) + var(--space-sm)); }
+.product-group { margin-bottom: var(--space-3xl); scroll-margin-top: calc(var(--nav-height) + var(--space-sm)); }
 
 .product-cat-section { scroll-margin-top: calc(var(--nav-height) + var(--space-sm)); }
 
@@ -3329,6 +3813,14 @@
 /* Uniform card heights in product grid */
 .product-main .card {
   height: 100%;
+}
+
+.product-main .card:hover {
+  border-color: var(--color-primary);
+}
+
+.product-main .card__image {
+  background: var(--color-bg-subtle);
 }
 
 .product-main .card__body {
@@ -3357,6 +3849,67 @@
 function toggleSub(btn) {
   btn.parentElement.classList.toggle('open');
 }
+
+(function() {
+  var searchInput = document.getElementById('productSearchInput');
+  var filterBtns = document.querySelectorAll('#productFilters .filter-chip');
+  var cards = document.querySelectorAll('#productMain .product-card');
+  var groups = document.querySelectorAll('#productMain .product-group');
+  var sections = document.querySelectorAll('#productMain .product-cat-section');
+  var countEl = document.getElementById('productMatchCount');
+  var emptyEl = document.getElementById('productEmptyState');
+  var currentFilter = 'all';
+
+  function applyFilter() {
+    var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+    var visibleTotal = 0;
+
+    cards.forEach(function(card) {
+      var matchFilter =
+        currentFilter === 'all' ||
+        (currentFilter === 'domestic' && card.dataset.platform === 'domestic') ||
+        (currentFilter === 'x86' && card.dataset.platform === 'x86') ||
+        card.dataset.cat === currentFilter;
+      var matchQuery = !q || (card.dataset.search || '').indexOf(q) !== -1;
+      var show = matchFilter && matchQuery;
+      card.style.display = show ? '' : 'none';
+      if (show) visibleTotal++;
+    });
+
+    groups.forEach(function(g) {
+      var anyVisible = g.querySelector('.product-card:not([style*="display: none"])');
+      g.style.display = anyVisible ? '' : 'none';
+    });
+
+    sections.forEach(function(s) {
+      var anyVisible = s.querySelector('.product-group:not([style*="display: none"])');
+      s.style.display = anyVisible ? '' : 'none';
+    });
+
+    if (countEl) countEl.textContent = '共 ' + visibleTotal + ' 款';
+    if (emptyEl) emptyEl.style.display = visibleTotal === 0 ? 'block' : 'none';
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFilter);
+  }
+
+  filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      filterBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter || 'all';
+      applyFilter();
+    });
+  });
+
+  window.resetProductFilter = function() {
+    if (searchInput) searchInput.value = '';
+    currentFilter = 'all';
+    filterBtns.forEach(function(b) { b.classList.toggle('active', b.dataset.filter === 'all'); });
+    applyFilter();
+  };
+})();
 </script>
 
   </main>
@@ -3389,21 +3942,21 @@ function toggleSub(btn) {
         <h4 class="footer__heading">Solutions</h4>
         <ul class="footer__links">
           
-          <li><a href="/en/cases/#case-1">Smart Education</a></li>
+          <li><a href="/en/cases/smart-education/">Smart Education</a></li>
           
-          <li><a href="/en/cases/#case-2">Smart Office</a></li>
+          <li><a href="/en/cases/smart-office/">Smart Office</a></li>
           
-          <li><a href="/en/cases/#case-3">Smart Park</a></li>
+          <li><a href="/en/cases/smart-park/">Smart Park</a></li>
           
-          <li><a href="/en/cases/#case-4">Smart Retail</a></li>
+          <li><a href="/en/cases/smart-retail/">Smart Retail</a></li>
           
-          <li><a href="/en/cases/#case-6">Smart Transportation</a></li>
+          <li><a href="/en/cases/smart-transportation/">Smart Transportation</a></li>
           
-          <li><a href="/en/cases/#case-7">Smart Healthcare</a></li>
+          <li><a href="/en/cases/smart-healthcare/">Smart Healthcare</a></li>
           
-          <li><a href="/en/cases/#case-8">Smart Manufacturing</a></li>
+          <li><a href="/en/cases/smart-manufacturing/">Smart Manufacturing</a></li>
           
-          <li><a href="/en/cases/#case-9">Machine Vision</a></li>
+          <li><a href="/en/cases/machine-vision/">Machine Vision</a></li>
           
         </ul>
       </div>
@@ -3430,8 +3983,8 @@ function toggleSub(btn) {
         <h4 class="footer__heading">原基科技</h4>
         <div class="footer__contact">
           
-          <p>📞 总线：0755-88658839</p>
-          <p>📧 Cheng.zhao@easy-base.com.cn</p>
+          <p>📞 总线：<a href="tel:0755-88658839">0755-88658839</a></p>
+          <p>📧 <a href="mailto:Cheng.zhao@easy-base.com.cn">Cheng.zhao@easy-base.com.cn</a></p>
           <p>🕐 Mon - Fri 09:00 ~ 18:00</p>
           <p>📍 深圳市光明区光明街道东周社区双明大道南侧云智科技园3栋C座（B2）1704</p>
         </div>
